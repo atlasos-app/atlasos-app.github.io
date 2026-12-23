@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="pl">
 <meta charset="utf-8">
-<meta name="referrer" content="strict-origin">
+<meta name="referrer" content="origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; form-action http://127.0.0.1:48732; base-uri 'none'">
 <title>Autoryzacja Meta · AtlasOS</title>
 <h1>Autoryzacja Meta · AtlasOS</h1>
-<p id="message">Sprawdzam odpowiedź Meta…</p>
+<p id="message" role="status">Przygotowuję przekazanie autoryzacji do AtlasOS…</p>
 <form action="http://127.0.0.1:48732/oauth/meta" method="post" hidden>
   <button type="submit">Przekaż odpowiedź do AtlasOS</button>
 </form>
@@ -17,9 +17,39 @@
   const error = query.getAll('error');
   const form = document.querySelector('form');
   const message = document.getElementById('message');
+  const button = form.querySelector('button');
   const success = code.length === 1 && code[0].length > 0 && code[0].length <= 4096 && error.length === 0;
   const cancelled = !code.length && error.length === 1 && error[0] === 'access_denied';
-  if (!query.has('access_token') && state.length === 1 && /^[A-Za-z0-9_-]{43}$/.test(state[0]) && (success || cancelled)) {
+  const valid = !query.has('access_token') && state.length === 1 && /^[A-Za-z0-9_-]{43}$/.test(state[0]) && (success || cancelled);
+  let submitted = false;
+  function uncertain() {
+
+    message.textContent = 'Nie otrzymano jeszcze potwierdzenia z AtlasOS. Sprawdź aplikację. Aby uniknąć powtórnego użycia kodu, w razie potrzeby rozpocznij nową autoryzację.';
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    transmit();
+  });
+  function transmit() {
+    if (submitted) return;
+    try {
+      // The form navigation itself always preserves the required Origin policy.
+      // Set this flag first to guard against repeated clicks or submit events.
+      submitted = true;
+      button.disabled = true;
+      message.textContent = 'Przekazuję autoryzację do AtlasOS…';
+      HTMLFormElement.prototype.submit.call(form);
+      form.hidden = true;
+      setTimeout(uncertain, 30000);
+    } catch (error) {
+      // A synchronous failure before navigation makes a manual attempt safe.
+      submitted = false;
+      button.disabled = false;
+      form.hidden = false;
+      message.textContent = 'Nie udało się rozpocząć przekazywania. Spróbuj przyciskiem poniżej.';
+    }
+  }
+  if (valid) {
     for (const [name, value] of [['state', state[0]], success ? ['code', code[0]] : ['error', 'access_denied']]) {
       const field = document.createElement('input');
       field.type = 'hidden';
@@ -27,8 +57,7 @@
       field.value = value;
       form.append(field);
     }
-    message.textContent = 'Przekaż wynik do działającej aplikacji na tym komputerze.';
-    form.hidden = false;
+    transmit();
   } else {
     message.textContent = 'Meta nie zwróciła poprawnej odpowiedzi. Wróć do AtlasOS i rozpocznij autoryzację ponownie.';
   }
