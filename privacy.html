@@ -4,7 +4,7 @@
 <p>This policy describes data handling in PULSE, the social media management module of AtlasOS, an independently developed desktop application for its owner's use. PULSE uses YouTube API Services and Google OAuth, as well as Meta's official APIs and business login for Facebook and Instagram.</p>
 <p>The AtlasOS owner is responsible for data processed by the application. The platforms' own processing is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://www.facebook.com/privacy/policy/">Meta Privacy Policy</a>.</p>
 <h2>1. Data accessed and purpose</h2>
-<p>PULSE accesses information necessary to connect authorized YouTube channels, Facebook Pages and professional Instagram accounts, synchronize comments, and enable supported reply and moderation actions. Subject to the permissions granted, this includes:</p>
+<p>PULSE module accesses information necessary to connect authorized YouTube channels, Facebook Pages and professional Instagram accounts, synchronize comments, and enable reply and moderation actions. Subject to the permissions granted, this includes:</p>
 <ul>
 <li>Channel, Page and Instagram account identifiers and profile information, including names and usernames where available.</li>
 <li>Video, post, reel and other media identifiers and related metadata used to associate comments with the relevant content.</li>
@@ -12,23 +12,53 @@
 <li>OAuth credentials, access tokens, available refresh tokens and connection information for the authorized integrations.</li>
 <li>Local comment-processing records, reply drafts, synchronization and action history.</li>
 </ul>
-<p>PULSE uses this data to identify and associate accounts with their respective profile groups, retrieve and organize comments and replies, prepare responses for the owner's review, and perform authorized actions such as publishing replies, hiding or removing comments, where supported by the relevant platform. Local dismissal of a comment does not itself alter content on the social platform. PULSE uses the official authorization interfaces instead of collecting social media account passwords.</p>
+<p>PULSE uses this data to identify and associate accounts with their respective profile groups, retrieve and organize comments and replies, and allow the authorized user to manually write and publish replies, hide comments, or remove comments, where supported by the relevant platform. All reply and moderation actions are initiated by the authorized user. Local dismissal of a comment does not itself alter content on the social platform. PULSE uses the official authorization interfaces instead of collecting social media account passwords.</p>
+
 <h2>2. Storage, processing and disclosure</h2>
+
 <p>AtlasOS is a macOS application. PULSE uses local application storage, including a database for account associations and comment workflows. Meta credentials and tokens are stored using macOS Keychain. AtlasOS communicates with Google, YouTube and Meta to authorize connections, retrieve information and perform permitted actions.</p>
-<p>The current integrations support manual synchronization, reply preparation and moderation. This policy does not authorize the sale of platform data, advertising use of that data, or training general-purpose models with it. Any future feature involving external AI processing of platform data requires a separate assessment of the relevant platform restrictions, an updated disclosure and any necessary authorization before it is used.</p>
+
+<p>The current integrations support manual synchronization, manual comment management, manually written replies and moderation. Platform data is used for authorized account and comment management purposes. This policy does not authorize the sale of platform data or its use for advertising purposes.</p>
+
 <h2>3. Retention and deletion</h2>
+
 <p>The operator must retain platform data only as necessary for the authorized purpose. Stored non-statistical YouTube API data subject to the 30-day rule must be refreshed or deleted within 30 calendar days, and authorization must be checked as required by YouTube. OAuth credentials may be retained while valid and necessary for the authorized connection.</p>
+
 <p>Meta platform data must be removed when it is no longer needed for a legitimate authorized purpose, when deletion is requested by an eligible user or Meta, and when required by applicable law or platform terms. Any legally required retention must be limited to the applicable obligation.</p>
+
 <p>Requests to delete AtlasOS-held data associated with an account, channel, Page or user can be submitted to the project owner using the contact address below. YouTube-related deletion requests must be handled as soon as possible and within seven calendar days. See the <a href="data-deletion.html">data deletion instructions</a> for the request procedure. Deleting a local copy of data does not delete the original content from YouTube, Facebook or Instagram.</p>
+
 <h2>4. Revoking access</h2>
+
 <p>Google authorization can be revoked through <a href="https://security.google.com/settings/security/permissions">Google account permissions</a>. When consent is revoked through the application, the operator must revoke the authorization with Google immediately and delete associated authorized data within seven calendar days; revocation through Google requires deletion as soon as possible and within 30 calendar days.</p>
+
 <p>Meta authorization can be reviewed or removed through <a href="https://www.facebook.com/settings?tab=business_tools">Facebook Business Integrations</a> or the relevant Meta business settings, depending on how access was granted. Connected resources can also be disconnected from PULSE. Disconnecting an individual resource is not necessarily the same as revoking the underlying authorization shared by other resources.</p>
+
 <p>After revocation, the application must stop using the revoked access. To request deletion of locally stored data, follow the <a href="data-deletion.html">data deletion instructions</a>; revocation alone should not be assumed to erase all local records.</p>
+
 <h2>5. Security and website hosting</h2>
+
 <p>Credentials and platform data must be protected against unauthorized access. The public AtlasOS informational pages do not provide access to the desktop application's database or a public account registration service.</p>
+
 <p>During Meta authorization, a dedicated GitHub Pages return page receives the authorization response and passes the authorization code and state to the locally running AtlasOS application. The desktop application handles the token exchange. This return page is not a public application backend or a token storage service.</p>
+
 <p>GitHub Pages hosts the public website and may log visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
 <h2>6. Contact and data rights</h2>
+
 <p>For privacy questions, complaints, or requests concerning access, correction or deletion, contact the AtlasOS owner: <a href="mailto:contact@atlasos-app.com">contact@atlasos-app.com</a>. Do not send access tokens, client secrets or passwords.</p>
+
 <p>Where applicable, individuals may exercise their rights under data protection law, including access, rectification, erasure, restriction, objection and portability, and may lodge a complaint with the competent supervisory authority.</p>
-<p>For the conditions governing use, see the <a href="terms.html">terms of use</a>.</p></main><footer>AtlasOS · Independent personal software project<br><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · <a href="data-deletion.html">Data deletion</a> · <a href="mailto:contact@atlasos-app.com">Contact</a></footer></body></html>
+
+<p>For the conditions governing use, see the <a href="terms.html">terms of use</a>.</p>
+
+</main>
+<footer>
+AtlasOS · Independent personal software project<br>
+<a href="privacy.html">Privacy policy</a> ·
+<a href="terms.html">Terms of use</a> ·
+<a href="data-deletion.html">Data deletion</a> ·
+<a href="mailto:contact@atlasos-app.com">Contact</a>
+</footer>
+</body>
+</html>
